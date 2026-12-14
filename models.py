@@ -26,8 +26,10 @@ from sqlalchemy.orm import (
 
 
 class Base(DeclarativeBase):
-    pass
-
+    created_at: Mapped[datetime] = mapped_column(
+        TIMESTAMP,
+        server_default=text("CURRENT_TIMESTAMP"),
+    )
 
 # Companies
 class Company(Base):
@@ -53,11 +55,6 @@ class Company(Base):
     email: Mapped[str] = mapped_column(
         String(150),
         nullable=False,
-    )
-
-    created_at: Mapped[datetime] = mapped_column(
-        TIMESTAMP,
-        server_default=text("CURRENT_TIMESTAMP"),
     )
 
     is_active: Mapped[bool] = mapped_column(
@@ -104,11 +101,6 @@ class Portfolio(Base):
     portfolio_name: Mapped[str] = mapped_column(
         String(100),
         nullable=False,
-    )
-
-    created_at: Mapped[datetime] = mapped_column(
-        TIMESTAMP,
-        server_default=text("CURRENT_TIMESTAMP"),
     )
 
     company: Mapped["Company"] = relationship(
@@ -167,11 +159,6 @@ class Asset(Base):
     asset_value: Mapped[Decimal] = mapped_column(
         DECIMAL(15, 2),
         nullable=False,
-    )
-
-    created_at: Mapped[datetime] = mapped_column(
-        TIMESTAMP,
-        server_default=text("CURRENT_TIMESTAMP"),
     )
 
     portfolio: Mapped["Portfolio"] = relationship(
@@ -241,11 +228,6 @@ class Contract(Base):
         server_default=text("'active'"),
     )
 
-    created_at: Mapped[datetime] = mapped_column(
-        TIMESTAMP,
-        server_default=text("CURRENT_TIMESTAMP"),
-    )
-
     updated_at: Mapped[datetime] = mapped_column(
     TIMESTAMP,
     server_default=text("CURRENT_TIMESTAMP"),
@@ -300,11 +282,6 @@ class Payout(Base):
     amount: Mapped[Decimal] = mapped_column(
         DECIMAL(15, 2),
         nullable=False,
-    )
-
-    created_at: Mapped[datetime] = mapped_column(
-        TIMESTAMP,
-        server_default=text("CURRENT_TIMESTAMP"),
     )
 
     contract: Mapped["Contract"] = relationship(
